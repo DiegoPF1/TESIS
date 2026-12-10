@@ -1,7 +1,80 @@
 \chapter{Caracterizacion termica}
 \section{Prueba del maximo seguro}
-Para caracterizar termicamente al sistema se necesita conocer la curva de enfriamiento que se estabiliza cerca del punto de operacion deseado.
-La curva se encuenrta al aplicar pequeños escalones seguros de corriente $\Delta I_{0}$ con el objetivo de enfriar, la entrada electrica y la respuesta termica del sistema deben registrarse a lo largo del tiempo.
-Esta curva nos permite conocer la  ganancia termica K, la constante de tiempo termica efectiva $\tau$ y el retardo L del sistema, sustituir esta informacion en la ecuacion (2.44) permite conocer el modelo a primer orden de la planta termica.
-Mediante las ecuaciones (2.79), (2.82) y (2.94) se pueden encontrar las constantes $K_{p}$ y $K_{I}$ para diseñar el control proporcional del sistema.
-\section{Caracterización térmica del C30902SH-2 DTC}
+Para caracterizar la respuesta termica del sistema se necesita conocer la curva de enfriamiento que se estabiliza cerca del punto de operación.
+La curva se encuenrta al aplicar escalones seguros de corriente $\Delta I_{0}$ a la TEC con el objetivo de enfriar al sistema, la entrada electrica y la respuesta termica deben registrarse a lo largo del tiempo.
+Esta curva permite conocer la  ganancia termica K, la constante de tiempo termica efectiva $\tau$ y el retardo L, sustituir esta información en la ecuación (2.44) permite conocer el modelo a primer orden de la planta térmica.
+Mediante las ecuaciones (2.79), (2.82) y (2.94) se pueden encontrar las constantes $K_{p}$ y $K_{I}$ para diseñar el control proporcional integral del sistema.
+\subsection{Circuito de caracterización térmica}
+\label{sec:circuito-cc}
+
+Para realizar la prueba del máximo seguro se construyó un circuito de
+retroalimentación negativa con el objetivo de regular la corriente que pasa a través de
+la TEC del APD (\cref{fig:circuito-cc}). Se empleó un amplificador
+operacional LM358, un MOSFET IRFZ44N y una resistencia $R_{shunt}$, como se muestra en la \cref{fig:circuito-cc}..\\
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{circuito_cc.png}
+    \caption{Circuito de caracterización térmica.}
+    \label{fig:circuito-cc}
+\end{figure}
+La rama de potencia se alimentó con una fuente de 3.3 V, de acuerdo con
+ la Ley de Tensiones de Kirchhoff la tensión
+  de alimentación se distribuye entre la TEC, el MOSFET y la resistencia shunt. 
+\begin{equation}
+    3.3 = V_{TEC} + V_{MOSFET} + V_{R_{shunt}}
+\end{equation}
+como estos elementos se encuentreran en serie, la corriente que pasa a traves de ellos es la misma.
+Se aplicó un  escalon de corriente de $0.20$A, al considerar la ley de ohm podemos  expresar al voltaje de sensado $ V_{R_{shunt}}$ en la forma (3.2) 
+\begin{equation}
+    V_{R_{shunt}} = 0.20 R_{shunt}
+\end{equation}
+Se empleo $R_{shunt}= 0.25 \Omega$, por lo que 
+\begin{equation}
+    V_{R_{shunt}} = (0.20) (0.25) = 0.05 V
+\end{equation}
+El LM358 se encarga de cerrar el laso de regulacion de  corriente, comparando $V_{ref}$ con $V_{R_{shunt}}$
+y actuando sobre la compuerta del MOSFET para minimisar la diferencia entre ambas de modo tal que
+\begin{equation}
+    V_{ref} \rightarrow V_{R_{shunt}}
+\end{equation}
+de ahi surge la decicion de tomar 
+\begin{equation}
+    V_{ref} = 0.05 V
+\end{equation}
+El LM358 se alimentó con 12 v para disponer de sufuciente margen de salida para controlar correctamente la compuerta del IRFZ44N.
+Durante la aplicación del escalon de corriente se registró 
+\begin{equation}
+    V_{R_{shunt}} = 0.0414 V
+\end{equation}
+de modo que la TEC y el MOSFET absorbian aproximadamente 3.2586 V.
+La prueba duro al rededorde 300 segundos, durante los primeros 15 segundos no hubo suministro de corriente, experimentalmente se registró $I_{0}=0.0052$A, esto se hizo para corroborar las mediciones de temperatura, al segundo 16 se suministró el escalon de corriente y se registró la respuesta térmica del sistema
+hasta su llegada al regimen de equilibrio, cerca de los $T_{ss}=-0.3° C$ tal y como se muestra en la \cref{fig:caracterizacion-APD}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{caracterizacion_APD.png}
+    \caption{Curva de caracterización térmica del APD.}
+    \label{fig:caracterizacion-APD}
+\end{figure}
+La temperatura y la corriente registradas durante los primeros 15 segundos fueron al rededor de $T_{0}=21.43°C$ e $I_{0}=0.0052$A, una vez aplicado el escalon de corriente experimental $I=0.1656$A 
+la respuesta termica tardó aproximadamente $30s$ en alcanzar el estado estable. Esta informacion es suficiente para caracterizar la forma de 
+enfriar del sistema, empleando la ecuacion (2.59) se consigue la ganancia 
+\begin{equation}
+    K=\frac{\Delta T}{\Delta I_{0}} = \frac{T_{ss}-T_{0}}{I-I_{0}} = \frac{-0.3-21.43}{0.1656-0.0052} = -135.5 °C/A
+\end{equation}
+\begin{equation}
+    K=-135.5 °C/A
+\end{equation}
+el signo negativo indica que una entrada positiva de corriente produce una disminución en la temperatura del sistema.
+Para encontrar la constante de tiempo termica efectiva $\tau$ se emplea la ecuacion (2.66)
+\begin{equation}
+    T(\tau) = T_{amb}(\tau) + 0.632(T_{ss}-T_{amb}(\tau))
+\end{equation}
+\begin{equation}
+    T(\tau) = 21.43 + 0.632(-0.3-21.43) = 7.8 °C
+\end{equation}
+esperimentalmente esta temperatura se alcanzó cerca de $ t=\tau = 6.0s$,  para encontrar $\tau$ de una forma mas robusta se ajusta la respuesta termica a la ecuacion (2.60)
+para dicho ajuste se obtuvo 
+\begin{equation}
+    \tau = 5.7 s
+\end{equation}
