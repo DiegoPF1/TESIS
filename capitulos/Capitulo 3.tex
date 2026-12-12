@@ -67,9 +67,7 @@ enfriar del sistema, empleando la ecuacion (2.59) se consigue la ganancia
 \end{equation}
 el signo negativo indica que una entrada positiva de corriente produce una disminución en la temperatura del sistema.
 Para encontrar la constante de tiempo termica efectiva $\tau$ se emplea la ecuacion (2.66)
-\begin{equation}
-    T(\tau) = T_{amb}(\tau) + 0.632(T_{ss}-T_{amb}(\tau))
-\end{equation}
+
 \begin{equation}
     T(\tau) = 21.43 + 0.632(-0.3-21.43) = 7.8 °C
 \end{equation}
@@ -78,3 +76,30 @@ para dicho ajuste se obtuvo
 \begin{equation}
     \tau = 5.7 s
 \end{equation}
+El tiempo de muestreo fue de $0.5$s, en la Figura (3.2) se observa que la respuesta termica cominza justo al momento de aplicar el escalon de corriente por lo que no se pudo identificar un 
+retardo en la respuesta significativo, se tomo entonces 
+\begin{equation}
+    L = 0 s 
+\end{equation}
+al sustituit (3.8), (3.10) y (3.11) en la ecuacion (2.44) se obtiene el modelo a primer orden de la planta térmica
+\begin{equation}
+    G(s) = \frac{-135.5}{5.7s + 1} 
+\end{equation}
+Para encontrar las constantes asociadas al control proporcionl integral se emplean las ecuaciones (2.79), (2.82) y (2.94)
+se tomo una respuesta conservadora $\lambda = 2\tau$ para que el control no sea tan agresivo, entonces 
+\begin{equation}
+    \lambda = 2(5.7) = 11.4 s
+\end{equation}
+despejando $K_{p}$ de la ecuacion (2.94) y sustituyendo se consigue 
+\begin{equation}
+    K_{p} = \frac{5.7}{-135.5(11.4)} = -0.0037 \frac{A}{°C}
+\end{equation}
+sustituyendo este resultado y (2.82) en la ecuacion (2.79) se puede despejar $K_{I}$ y se obtiene
+\begin{equation}
+    K_{I} = \frac{K_{p}}{\tau} = \frac{-0.0037}{5.7} = -0.00065 \frac{A}{°Cs}
+\end{equation}
+al sustituir estos resultados en la ecuacion (2.75) y considerar la ecuacion (2.79) se consigue el modelo para el control proporcional integral 
+\begin{equation}
+    C(s) =0.0037(1+ \frac{1}{(5.7)s})
+\end{equation}
+al sustiruir las ecuaciones (3.12) y (3.16) en la ecuacion (2.77) se obtiene la funcion de transferencia en lazo abierto del sistema

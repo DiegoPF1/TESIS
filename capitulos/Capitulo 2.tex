@@ -103,7 +103,7 @@ Para modelar el intercambio de calor entre el sistema y el ambiente se emplea la
 \end{equation}
 al estar establecida una dirección para el  flujo de calor se puede escribir 
 \begin{equation}
-    \dot{Q}_{APD}(x,t)=-k\frac{\partial T(x,t)}{\partial x}
+    \dot{Q}_{APD}(x, t)=-k\frac{\partial T(x, t)}{\partial x}
 \end{equation}
 Sea A el área del disipador de energía térmica, se define entonces el calor total emitido 
 \begin{equation}
@@ -325,7 +325,8 @@ se puede escribir entonces
 \begin{equation}
     C(s)G(s) = K_{p}(1+\frac{K_{I}}{K_{p}s})\frac{-Ke^{-Ls}}{\tau s +1}
 \end{equation}
-se consideran las unidades del cosiente $\frac{K_{I}}{K_{p}}$
+La ecuación anterior se conoce como función de transferencia de lazo abierto, en este punto el controlador puede mandar la acción de enfriar la planta, pero lo hace sin medir el resultado \\
+Se consideran las unidades del cosiente $\frac{K_{I}}{K_{p}}$
 \begin{equation}
     [\frac{K_{p}}{K_{I}}] = \frac{\frac{A}{C°}}{\frac{A}{C°s}} = s
 \end{equation}
